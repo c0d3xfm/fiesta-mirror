@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2024-2026 Andrew Gunnerson
+    SPDX-License-Identifier: GPL-3.0-only
+-->
+<automotiveApp>
+    <!-- Template-only, like aabrowser-drive and Love-Drive. -->
+    <uses name="template" />
+</automotiveApp>

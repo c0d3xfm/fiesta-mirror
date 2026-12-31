@@ -1,0 +1,71 @@
+<!--
+    SPDX-FileCopyrightText: 2024-2026 Andrew Gunnerson
+    SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <!-- Preference headers -->
+    <string name="pref_header_permissions">Permissions</string>
+    <string name="pref_header_behavior">Behavior</string>
+    <string name="pref_header_car">Conexión con el carro</string>
+    <string name="pref_header_about">About</string>
+    <string name="pref_header_debug">Debug</string>
+
+    <!-- Main preferences -->
+    <string name="pref_missing_notifications_name">Missing notifications permission</string>
+    <string name="pref_missing_notifications_desc">Needed to keep screen mirroring process alive in a foreground service.</string>
+    <string name="pref_auto_start_name">Start mirroring automatically</string>
+    <string name="pref_auto_start_desc">Immediately request screen mirroring permissions when opening the app in Android Auto.</string>
+    <string name="pref_wake_lock_name">Keep screen on</string>
+    <string name="pref_wake_lock_desc">Prevent the screen from turning off while mirroring is active. The screen will still dim when idle.</string>
+    <string name="pref_prepare_capture_name">Preparar duplicación</string>
+    <string name="pref_prepare_capture_desc">Autoriza la captura en el teléfono antes de abrir Fiesta Mirror en Android Auto.</string>
+    <string name="pref_capture_target_name">Contenido a duplicar</string>
+    <string name="pref_capture_target_app">Una aplicación: elige Petal Maps en el selector del sistema</string>
+    <string name="pref_capture_target_screen">Pantalla completa: incluye todo lo visible en el teléfono</string>
+    <string name="pref_scale_mode_name">Escalado en pantalla</string>
+    <string name="pref_scale_fit">Completo: conserva toda la imagen</string>
+    <string name="pref_scale_fill">Llenar: cubre la pantalla sin deformar (recorta lo que sobra)</string>
+    <string name="pref_scale_stretch">Estirar: deforma la imagen para ocupar toda la pantalla</string>
+    <string name="pref_performance_mode_name">Fluidez de captura</string>
+    <string name="pref_performance_balanced">Estable: 30 FPS, recomendado para SYNC 3</string>
+    <string name="pref_performance_smooth">Fluido: solicita 60 FPS y consume más recursos</string>
+    <string name="pref_version_name">Version</string>
+    <string name="pref_save_logs_name">Save logs</string>
+    <string name="pref_save_logs_desc">Save logcat logs to a file.</string>
+
+    <!-- Main alerts -->
+    <string name="alert_logcat_success">Successfully saved logs to %1$s</string>
+    <string name="alert_logcat_failure">Failed to save logs to %1$s: %2$s</string>
+    <string name="alert_browser_not_found">No web browser is available.</string>
+    <string name="alert_documentsui_not_found">Android\'s builtin file manager (DocumentsUI) is unavailable.</string>
+
+    <!-- Mirror screen -->
+    <string name="mirror_bottom_unavailable">…</string>
+    <string name="mirror_button_start">Iniciar</string>
+    <string name="mirror_button_stop">Detener</string>
+    <string name="mirror_button_exit">Salir</string>
+    <string name="mirror_projection_label">Fiesta Mirror</string>
+    <string name="mirror_navigation_label">Fiesta Mirror</string>
+    <string name="mirror_state_cancelled">Capture request was cancelled</string>
+    <string name="mirror_state_driving">Not available while driving</string>
+    <string name="mirror_state_inactive">Mirroring is not active</string>
+    <string name="mirror_state_requesting">Check phone for permission request</string>
+    <string name="parked_mirror_waiting">Abre Fiesta Mirror en el teléfono y pulsa “Preparar duplicación”</string>
+    <string name="parked_mirror_connecting">Conectando con la captura del teléfono…</string>
+    <string name="parked_mirror_cancelled">La autorización de captura fue cancelada</string>
+    <string name="parked_mirror_stopped">La duplicación se detuvo. Prepárala nuevamente desde el teléfono.</string>
+    <string name="parked_mirror_retrying">Reconectando con la superficie de SYNC…</string>
+    <string name="parked_mirror_waiting_frame">Esperando la primera imagen del teléfono…</string>
+    <string name="parked_mirror_content_hidden">Abre la aplicación seleccionada en el teléfono para continuar</string>
+    <string name="parked_mirror_rotate_phone">Gira el teléfono a horizontal para ver Petal Maps correctamente</string>
+
+    <!-- Permission screen -->
+    <string name="permission_button_grant">Grant access</string>
+    <string name="permission_message_rationale">The notifications permission is required to keep the screen mirroring service running in the background.</string>
+    <string name="permission_message_check_phone">Check phone for permission prompts.</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_persistent_name">Background services</string>
+    <string name="notification_channel_persistent_desc">Persistent notification for screen mirroring</string>
+    <string name="notification_mirroring_active">Screen mirroring is active</string>
+</resources>

@@ -7,9 +7,9 @@
     to update the actual links at the bottom of the file.
 -->
 
-### Fiesta Mirror 2.2-moving.8.4 (fork)
+### Fiesta Mirror 2.2-moving.8.4
 
-* Fork de MirrorMobile centrado en Ford SYNC 3.4 y Android Auto
+* Versión de Fiesta Mirror centrada en Ford SYNC 3.4 y Android Auto
 * Reflejo de la pantalla del móvil en movimiento mediante `NavigationTemplate` y `ACCESS_SURFACE`
 * Escalado OpenGL ES 2.0 (Llenar / Completo / Estirar) dentro del área visible real de Android Auto
 * Captura adaptativa al área visible y renderizado por frame (30/60 FPS)

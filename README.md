@@ -150,7 +150,7 @@ Acepta la instalación en la pantalla del móvil. Si el APK tiene otro nombre, a
 
 ## 🔧 Cómo funciona
 
-Fiesta Mirror es un fork de [MirrorMobile](https://github.com/chenxiaolong/MirrorMobile) adaptado para funcionar en movimiento y para aprovechar al máximo pantallas compactas como la del SYNC 3.4:
+Fiesta Mirror se apoya en cuatro piezas:
 
 1. **Captura (`MediaProjection`)** — un `VirtualDisplay` captura la pantalla del móvil al tamaño adecuado. `CaptureSizing` limita el lado largo a 1,5 veces el lado largo del área visible (mínimo 960, máximo 1920 px, dimensiones pares) para no capturar y mover más píxeles de los necesarios.
 2. **Puente GL (`MirrorGlRenderer`)** — un hilo OpenGL ES 2.0 dibuja la textura capturada sobre la superficie que Android Auto entrega a la app. `MirrorTransform` calcula la matriz de escala para **Llenar**, **Completo** o **Estirar** contra el rectángulo visible real (`onVisibleAreaChanged`), no contra los 800×480 completos.
@@ -171,12 +171,12 @@ Fiesta Mirror es un fork de [MirrorMobile](https://github.com/chenxiaolong/Mirro
 
 En un **SYNC 3.4** la superficie de Android Auto mide 800×480 px a 160 dpi, pero la barra superior y la inferior dejan a la app un área visible de **784×300 px**. Fiesta Mirror compone la imagen exactamente en ese rectángulo: con **Llenar**, el vídeo cubre los 784×300 px sin deformarse.
 
-### Diferencias con MirrorMobile
+### Detalles de implementación
 
-- **Funciona con el coche en movimiento**: se eliminó la dependencia de `CAR_SPEED` y la entrada `CAR_LAUNCHER`; la app queda siempre en el flujo de navegación.
-- **Escalado real en el coche**: MirrorMobile conectaba el `VirtualDisplay` directamente a la superficie de Android Auto; aquí pasa por `MirrorGlRenderer` y respeta el área visible real.
+- **Funciona con el coche en movimiento**: la app no depende de `CAR_SPEED` ni de una entrada `CAR_LAUNCHER`; permanece siempre en el flujo de navegación.
+- **Escalado real en el coche**: la captura pasa por `MirrorGlRenderer`, que respeta el área visible real que Android Auto concede a la app.
 - **Captura adaptativa**: menos resolución capturada cuando el área visible es pequeña, lo que reduce el trabajo de CPU/GPU y mejora la fluidez en pantallas de 800×480.
-- **Textos en español** en el flujo de captura y en los ajustes propios de Fiesta Mirror (algunas cadenas heredadas de MirrorMobile siguen en inglés).
+- **Textos en español** en el flujo de captura y en los ajustes propios de Fiesta Mirror (algunas cadenas de la interfaz siguen en inglés).
 - **Registro de diagnóstico**: `Surface is available`, `Visible area`, `Render stats` y `Captured content resized` en logcat.
 
 ## ⚠️ Limitaciones y notas
@@ -247,10 +247,10 @@ app/images/                    # Icono y captura de referencia
 docs/assets/                   # Ilustraciones del README
 ```
 
-## 🤝 Créditos
+## 🙏 Agradecimientos
 
-- **[MirrorMobile](https://github.com/chenxiaolong/MirrorMobile)** de Andrew Gunnerson (`chenxiaolong`): proyecto original en el que se basa este fork. Sin su base de captura, servicio en primer plano y plantillas de Android Auto, Fiesta Mirror no existiría. Licencia GPL-3.0-only.
-- Patrón de superficie de navegación en movimiento inspirado en proyectos como [aabrowser-drive](https://github.com/maxteneff/aabrowser-drive) y [Love-Drive](https://github.com/xrvnsp/Love-Drive).
+- **A Andrew Gunnerson (`chenxiaolong`) y su proyecto [MirrorMobile](https://github.com/chenxiaolong/MirrorMobile)**: gracias por su excelente trabajo y por compartirlo como software libre. Este proyecto existe gracias a él. Licencia GPL-3.0-only.
+- Gracias también a proyectos como [aabrowser-drive](https://github.com/maxteneff/aabrowser-drive) y [Love-Drive](https://github.com/xrvnsp/Love-Drive) por compartir sus ideas sobre superficies de navegación en Android Auto.
 - **[AndroidX Car App Library](https://developer.android.com/jetpack/androidx/releases/car-app)** y **[Jetpack Compose](https://developer.android.com/jetpack/androidx/releases/compose)**, de Google.
 - Hecho con cariño para un **Ford Fiesta** y su SYNC 3.4. 🚗💚
 
@@ -258,7 +258,7 @@ docs/assets/                   # Ilustraciones del README
 
 Fiesta Mirror se publica bajo **GNU General Public License v3.0 únicamente** (`GPL-3.0-only`). Consulta [`LICENSE`](LICENSE) para el texto completo.
 
-Al ser un fork de MirrorMobile, conserva los avisos de copyright y licencia originales. Si distribuyes una versión modificada, debes publicar también su código fuente bajo la misma licencia. El APK incluye una copia del código fuente en `assets/archive.tar` para cumplir con la GPL.
+Se conservan los avisos de copyright y licencia originales del código del que parte el proyecto. Si distribuyes una versión modificada, debes publicar también su código fuente bajo la misma licencia. El APK incluye una copia del código fuente en `assets/archive.tar` para cumplir con la GPL.
 
 ---
 

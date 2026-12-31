@@ -19,11 +19,9 @@ java {
 /*
  * Fiesta Mirror versioning.
  *
- * Upstream MirrorMobile derives versionCode/versionName from git tags and embeds a
- * git-archive of the commit being built. This fork keeps a fixed version so that a
- * build from the public git repository and a build from the source archive embedded
- * in the APK produce the exact same version, and so that build outputs never contain
- * private notes or the original upstream APK.
+ * The version is fixed so that a build from the public git repository and a build
+ * from the source archive embedded in the APK produce the exact same version, and so
+ * that build outputs never contain private notes or third-party APKs.
  */
 val recoveredVersionCode = 131600
 val recoveredVersionName = "2.2.r3.g976bcd4-moving.8.4"
@@ -33,7 +31,7 @@ val gitVersionCode = recoveredVersionCode
 val gitVersionName = recoveredVersionName
 val sourceCommit = recoveredCommit
 
-// Upstream project, used for attribution links in the app and changelog.
+// Enlace al proyecto original, usado para los enlaces de atribución del changelog.
 val projectUrl = "https://github.com/chenxiaolong/MirrorMobile"
 
 val extraDir = layout.buildDirectory.map { it.dir("extra") }

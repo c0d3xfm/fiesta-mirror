@@ -95,6 +95,35 @@ adb install -i com.android.vending -r FiestaMirror-2.2.r3.g976bcd4-moving.8.4-aa
 > [!IMPORTANT]
 > **¿No aparece Fiesta Mirror en Android Auto?** Android Auto solo muestra apps de "plantillas" si vienen de Play Store o si activas las opciones de desarrollador. En Android Auto del coche: **Ajustes → Acerca de** (toca *Versión* 10 veces) → menú de tres puntos → **Ajustes de desarrollador** → activa **Fuentes desconocidas**. Algunos móviles exigen además que la app figure como instalada desde Play (atribución `com.android.vending`); el comando `adb install -i com.android.vending -r ...` de arriba suele bastar. Si aun así no aparece, expulsa el cable, vuelve a conectarlo y reinicia Android Auto.
 
+<details>
+<summary><b>Método alternativo con ADB si sigue sin aparecer (usuario avanzado)</b></summary>
+
+En algunos móviles (p. ej. Pixel con Android 17) Android Auto exige que la instalación tenga atribución de Play. Con ADB y el APK copiado al móvil:
+
+```bash
+adb push FiestaMirror-2.2.r3.g976bcd4-moving.8.4-aa-signed.apk /sdcard/Download/
+adb shell content query --uri content://media/external/file \
+  --projection _id:_display_name \
+  --where "_display_name='FiestaMirror-2.2.r3.g976bcd4-moving.8.4-aa-signed.apk'"
+```
+
+Anota el `_id` que devuelve la consulta y lanza el instalador con atribución de Play (sustituye `<ID>`):
+
+```bash
+adb shell am start -n com.google.android.packageinstaller/com.android.packageinstaller.InstallStart \
+  -a android.intent.action.INSTALL_PACKAGE \
+  -d content://media/external/file/<ID> \
+  -t application/vnd.android.package-archive -f 0x10000001 \
+  --es android.intent.extra.INSTALLER_PACKAGE_NAME com.android.vending \
+  --ez android.intent.extra.NOT_UNKNOWN_SOURCE true \
+  --es android.intent.extra.REFERRER_NAME android-app://com.android.vending \
+  --ei android.content.pm.extra.INSTALL_REASON 1
+```
+
+Acepta la instalación en la pantalla del móvil. Si el APK tiene otro nombre, ajústalo en los tres sitios. Este es el método que hizo que Android Auto mostrara Fiesta Mirror en el Pixel 9 de pruebas.
+
+</details>
+
 ### 2. Prepara la captura en el móvil
 
 1. Abre **Fiesta Mirror** en el teléfono.
@@ -147,7 +176,7 @@ En un **SYNC 3.4** la superficie de Android Auto mide 800×480 px a 160 dpi, per
 - **Funciona con el coche en movimiento**: se eliminó la dependencia de `CAR_SPEED` y la entrada `CAR_LAUNCHER`; la app queda siempre en el flujo de navegación.
 - **Escalado real en el coche**: MirrorMobile conectaba el `VirtualDisplay` directamente a la superficie de Android Auto; aquí pasa por `MirrorGlRenderer` y respeta el área visible real.
 - **Captura adaptativa**: menos resolución capturada cuando el área visible es pequeña, lo que reduce el trabajo de CPU/GPU y mejora la fluidez en pantallas de 800×480.
-- **Interfaz en español** para el flujo de captura y los ajustes específicos de Fiesta Mirror.
+- **Textos en español** en el flujo de captura y en los ajustes propios de Fiesta Mirror (algunas cadenas heredadas de MirrorMobile siguen en inglés).
 - **Registro de diagnóstico**: `Surface is available`, `Visible area`, `Render stats` y `Captured content resized` en logcat.
 
 ## ⚠️ Limitaciones y notas
